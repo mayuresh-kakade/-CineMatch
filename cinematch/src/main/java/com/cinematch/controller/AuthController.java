@@ -1,5 +1,6 @@
 package com.cinematch.controller;
 
+import com.cinematch.dto.LoginRequest;
 import com.cinematch.dto.RegisterRequest;
 import com.cinematch.entity.User;
 import com.cinematch.service.UserService;
@@ -35,9 +36,22 @@ public class AuthController {
                         "name",user.getName(),
                         "email",user.getEmail()
                 ));
-
-
-
     }
+    @PostMapping("/login")
+    public ResponseEntity<?> loginUser(
+            @Valid @RequestBody LoginRequest request){
+        String token=userService.loginUser(
+                request.getEmail(),
+                request.getPassword()
+        );
+        return ResponseEntity.ok(
+                Map.of(
+                        "message","Login successful",
+                        "token",token
+                )
+        );
+    }
+
+
 
 }
