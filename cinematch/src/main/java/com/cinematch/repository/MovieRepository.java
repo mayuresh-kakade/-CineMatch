@@ -9,5 +9,6 @@ import java.util.Optional;
 public interface MovieRepository extends JpaRepository<Movie,Long> {
     Optional<Movie> findByImdbId(String imdbId);
     List<Movie> findByTitleContainingIgnoreCase(String title);
+    List<Movie> findTop10ByOrderByCreatedAtDesc();
 
 }
