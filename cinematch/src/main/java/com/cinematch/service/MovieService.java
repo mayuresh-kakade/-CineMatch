@@ -1,5 +1,6 @@
 package com.cinematch.service;
 
+import com.cinematch.dto.OmdbResponse;
 import com.cinematch.entity.Movie;
 import com.cinematch.repository.MovieRepository;
 import org.springframework.stereotype.Service;
@@ -60,5 +61,35 @@ public class MovieService {
     // Search movies
     public List<Movie> searchMovies(String title) {
         return movieRepository.findByTitleContainingIgnoreCase(title);
+    }
+    public Movie saveMovieFromOmdb(OmdbResponse response) {
+
+        if (response == null || !"True".equalsIgnoreCase(response.getResponse())) {
+            throw new RuntimeException("Movie not found in OMDb");
+        }
+
+        // Check whether movie already exists
+        Movie existingMovie = movieRepository
+                .findByImdbId(response.getImdbId())
+                .orElse(null);
+
+        if (existingMovie != null) {
+            return existingMovie;
+        }
+
+        // Convert OMDb response into Movie entity
+        Movie movie = new Movie();
+
+        movie.setImdbId(response.getImdbId());
+        movie.setTitle(response.getTitle());
+        movie.setYear(response.getYear());
+        movie.setGenre(response.getGenre());
+        movie.setDirector(response.getDirector());
+        movie.setActors(response.getActors());
+        movie.setPlot(response.getPlot());
+        movie.setPoster(response.getPoster());
+        movie.setImdbRating(response.getImdbRating());
+
+        return movieRepository.save(movie);
     }
 }

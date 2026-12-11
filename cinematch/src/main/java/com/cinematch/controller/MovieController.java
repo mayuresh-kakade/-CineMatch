@@ -6,7 +6,8 @@ import com.cinematch.service.MovieService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
+import com.cinematch.dto.OmdbResponse;
+import com.cinematch.service.OmdbService;
 import java.util.List;
 
 @RestController
@@ -14,9 +15,10 @@ import java.util.List;
 public class MovieController {
 
     private final MovieService movieService;
-
-    public MovieController(MovieService movieService) {
+    private final OmdbService omdbService;
+    public MovieController(MovieService movieService, OmdbService omdbService) {
         this.movieService = movieService;
+        this.omdbService = omdbService;
     }
 
     // Add movie
@@ -63,5 +65,23 @@ public class MovieController {
             @RequestParam String title) {
 
         return ResponseEntity.ok(movieService.searchMovies(title));
+    }
+    @GetMapping("/omdb")
+    public ResponseEntity<OmdbResponse> searchMovieFromOmdb(
+            @RequestParam String title) {
+
+        OmdbResponse response = omdbService.searchMovie(title);
+
+        return ResponseEntity.ok(response);
+    }
+    @GetMapping("/omdb/save")
+    public ResponseEntity<Movie> searchAndSaveMovie(
+            @RequestParam String title) {
+
+        OmdbResponse response = omdbService.searchMovie(title);
+
+        Movie savedMovie = movieService.saveMovieFromOmdb(response);
+
+        return ResponseEntity.ok(savedMovie);
     }
 }
