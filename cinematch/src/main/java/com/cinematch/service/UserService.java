@@ -1,6 +1,8 @@
 package com.cinematch.service;
 
+import com.cinematch.dto.ProfileResponse;
 import com.cinematch.dto.RegisterRequest;
+import com.cinematch.dto.UpdateProfileRequest;
 import com.cinematch.entity.User;
 import com.cinematch.repository.UserRepository;
 
@@ -56,5 +58,35 @@ public class UserService {
         }
 
         return jwtService.generateToken(user.getEmail());
+    }
+    public ProfileResponse getProfile(String email) {
+
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() ->
+                        new RuntimeException("User not found"));
+
+        return new ProfileResponse(
+                user.getUserId(),
+                user.getName(),
+                user.getEmail()
+        );
+    }
+
+    public ProfileResponse updateProfile(String email,
+                                         UpdateProfileRequest request) {
+
+        User user = userRepository.findByEmail(email)
+                .orElseThrow(() ->
+                        new RuntimeException("User not found"));
+
+        user.setName(request.getName());
+
+        User updatedUser = userRepository.save(user);
+
+        return new ProfileResponse(
+                updatedUser.getUserId(),
+                updatedUser.getName(),
+                updatedUser.getEmail()
+        );
     }
 }

@@ -1,13 +1,16 @@
 package com.cinematch.controller;
 
 import com.cinematch.dto.LoginRequest;
+import com.cinematch.dto.ProfileResponse;
 import com.cinematch.dto.RegisterRequest;
+import com.cinematch.dto.UpdateProfileRequest;
 import com.cinematch.entity.User;
 import com.cinematch.service.UserService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.Map;
@@ -49,20 +52,26 @@ public class AuthController {
         );
     }
     @GetMapping("/profile")
-    public ResponseEntity<?> getProfile() {
+    public ResponseEntity<ProfileResponse> getProfile(
+            Authentication authentication) {
 
-        String email = org.springframework.security.core.context.SecurityContextHolder
-                .getContext()
-                .getAuthentication()
-                .getName();
+        String email = authentication.getName();
 
         return ResponseEntity.ok(
-                Map.of(
-                        "message", "Authentication successful",
-                        "email", email
-                )
+                userService.getProfile(email)
         );
     }
 
+    @PutMapping("/profile")
+    public ResponseEntity<ProfileResponse> updateProfile(
+            Authentication authentication,
+            @Valid @RequestBody UpdateProfileRequest request) {
+
+        String email = authentication.getName();
+
+        return ResponseEntity.ok(
+                userService.updateProfile(email, request)
+        );
+    }
 
 }

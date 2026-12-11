@@ -1,7 +1,6 @@
 package com.cinematch.config;
 
 import com.cinematch.service.JwtService;
-
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -14,6 +13,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
+import java.util.Collections;
 
 @Component
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
@@ -33,7 +33,11 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         String authHeader = request.getHeader("Authorization");
 
-        // Check whether the Authorization header contains a Bearer token
+        System.out.println("JWT FILTER EXECUTED");
+        System.out.println("Request: " + request.getRequestURI());
+        System.out.println("Authorization header present: "
+                + (authHeader != null));
+
         if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             filterChain.doFilter(request, response);
             return;
@@ -42,9 +46,9 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         String token = authHeader.substring(7);
 
         try {
-
             if (jwtService.isTokenValid(token)
-                    && SecurityContextHolder.getContext().getAuthentication() == null) {
+                    && SecurityContextHolder.getContext()
+                    .getAuthentication() == null) {
 
                 String email = jwtService.extractEmail(token);
 
@@ -52,7 +56,7 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                         new UsernamePasswordAuthenticationToken(
                                 email,
                                 null,
-                                java.util.Collections.emptyList()
+                                Collections.emptyList()
                         );
 
                 authentication.setDetails(
@@ -62,9 +66,18 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
                 SecurityContextHolder.getContext()
                         .setAuthentication(authentication);
+
+                System.out.println("JWT AUTHENTICATION SUCCESSFUL");
+                System.out.println("Authenticated user: " + email);
+            } else {
+                System.out.println("JWT INVALID OR ALREADY AUTHENTICATED");
             }
 
         } catch (Exception e) {
+            System.out.println("JWT ERROR: "
+                    + e.getClass().getSimpleName()
+                    + ": " + e.getMessage());
+
             SecurityContextHolder.clearContext();
         }
 
