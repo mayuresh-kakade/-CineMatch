@@ -1,6 +1,8 @@
+
 package com.cinematch.config;
 
 import com.cinematch.service.JwtService;
+
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -33,19 +35,22 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
         String authHeader = request.getHeader("Authorization");
 
-        System.out.println("JWT FILTER EXECUTED");
+        System.out.println("\n========== JWT FILTER ==========");
         System.out.println("Request: " + request.getRequestURI());
-        System.out.println("Authorization header present: "
-                + (authHeader != null));
-
-        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
-            filterChain.doFilter(request, response);
-            return;
-        }
-
-        String token = authHeader.substring(7);
+        System.out.println("Method: " + request.getMethod());
 
         try {
+
+            if (authHeader == null || !authHeader.startsWith("Bearer ")) {
+
+                System.out.println("JWT token not found");
+
+                filterChain.doFilter(request, response);
+                return;
+            }
+
+            String token = authHeader.substring(7);
+
             if (jwtService.isTokenValid(token)
                     && SecurityContextHolder.getContext()
                     .getAuthentication() == null) {
@@ -68,18 +73,24 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
                         .setAuthentication(authentication);
 
                 System.out.println("JWT AUTHENTICATION SUCCESSFUL");
-                System.out.println("Authenticated user: " + email);
+                System.out.println("User: " + email);
+                System.out.println("Authenticated: " +
+                        SecurityContextHolder.getContext()
+                                .getAuthentication().isAuthenticated());
+
             } else {
+
                 System.out.println("JWT INVALID OR ALREADY AUTHENTICATED");
             }
 
         } catch (Exception e) {
-            System.out.println("JWT ERROR: "
-                    + e.getClass().getSimpleName()
-                    + ": " + e.getMessage());
+
+            System.out.println("JWT ERROR: " + e.getMessage());
 
             SecurityContextHolder.clearContext();
         }
+
+        System.out.println("Passing request to next security filter");
 
         filterChain.doFilter(request, response);
     }
