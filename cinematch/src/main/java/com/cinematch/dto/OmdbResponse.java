@@ -1,35 +1,16 @@
+
 package com.cinematch.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import java.util.List;
 
 public class OmdbResponse {
 
-    @JsonProperty("imdbID")
-    private String imdbId;
+    @JsonProperty("Search")
+    private List<OmdbMovie> search;
 
-    @JsonProperty("Title")
-    private String title;
-
-    @JsonProperty("Year")
-    private String year;
-
-    @JsonProperty("Genre")
-    private String genre;
-
-    @JsonProperty("Director")
-    private String director;
-
-    @JsonProperty("Actors")
-    private String actors;
-
-    @JsonProperty("Plot")
-    private String plot;
-
-    @JsonProperty("Poster")
-    private String poster;
-
-    @JsonProperty("imdbRating")
-    private String imdbRating;
+    @JsonProperty("totalResults")
+    private String totalResults;
 
     @JsonProperty("Response")
     private String response;
@@ -37,78 +18,20 @@ public class OmdbResponse {
     @JsonProperty("Error")
     private String error;
 
-    // Getters and Setters
-
-    public String getImdbId() {
-        return imdbId;
+    public List<OmdbMovie> getSearch() {
+        return search;
     }
 
-    public void setImdbId(String imdbId) {
-        this.imdbId = imdbId;
+    public void setSearch(List<OmdbMovie> search) {
+        this.search = search;
     }
 
-    public String getTitle() {
-        return title;
+    public String getTotalResults() {
+        return totalResults;
     }
 
-    public void setTitle(String title) {
-        this.title = title;
-    }
-
-    public String getYear() {
-        return year;
-    }
-
-    public void setYear(String year) {
-        this.year = year;
-    }
-
-    public String getGenre() {
-        return genre;
-    }
-
-    public void setGenre(String genre) {
-        this.genre = genre;
-    }
-
-    public String getDirector() {
-        return director;
-    }
-
-    public void setDirector(String director) {
-        this.director = director;
-    }
-
-    public String getActors() {
-        return actors;
-    }
-
-    public void setActors(String actors) {
-        this.actors = actors;
-    }
-
-    public String getPlot() {
-        return plot;
-    }
-
-    public void setPlot(String plot) {
-        this.plot = plot;
-    }
-
-    public String getPoster() {
-        return poster;
-    }
-
-    public void setPoster(String poster) {
-        this.poster = poster;
-    }
-
-    public String getImdbRating() {
-        return imdbRating;
-    }
-
-    public void setImdbRating(String imdbRating) {
-        this.imdbRating = imdbRating;
+    public void setTotalResults(String totalResults) {
+        this.totalResults = totalResults;
     }
 
     public String getResponse() {

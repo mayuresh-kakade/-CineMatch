@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Assistant | CineMatch</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <a class="brand" href="/">
+        🎬 Cine<span>Match</span>
+    </a>
+
+    <nav class="nav">
+        <a href="/dashboard.html">Dashboard</a>
+        <button id="logoutButton" type="button">Logout</button>
+    </nav>
+
+</header>
+
+<main class="wrap">
+
+    <section class="chat-card">
+
+        <div class="eyebrow">
+            POWERED BY GEMINI AI
+        </div>
+
+        <h1>CineMatch AI Assistant</h1>
+
+        <p class="muted">
+            Ask for movie recommendations, similar movies,
+            or suggestions based on your favorite genre.
+        </p>
+
+        <!-- Chat Messages -->
+
+        <div id="chatLog" class="chat-log">
+
+            <div class="chat-message ai">
+                Hello! I'm your CineMatch AI assistant.
+                What kind of movie would you like to watch?
+            </div>
+
+        </div>
+
+        <!-- Chat Input -->
+
+        <form id="chatForm" class="chat-form">
+
+            <input
+                    type="text"
+                    id="chatInput"
+                    class="chat-input"
+                    placeholder="Ask me about movies..."
+                    autocomplete="off"
+                    required
+            >
+
+            <button type="submit">Send</button>
+
+        </form>
+
+        <div id="chatStatus" class="chat-status">
+            Ask me anything about movies.
+        </div>
+
+    </section>
+
+</main>
+
+<footer class="footer">
+    © 2026 CineMatch
+</footer>
+
+<script src="/app.js"></script>
+
+</body>
+</html>

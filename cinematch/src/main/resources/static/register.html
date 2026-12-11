@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | CineMatch</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <a class="brand" href="/">
+        🎬 Cine<span>Match</span>
+    </a>
+
+    <nav class="nav">
+        <a href="/login.html">Login</a>
+    </nav>
+
+</header>
+
+<main class="auth-area">
+
+    <section class="auth-card">
+
+        <h1>Create Account</h1>
+
+        <p>Join CineMatch and find movies you'll love.</p>
+
+        <form id="registerForm">
+
+            <div class="form-group">
+
+                <label for="name">Full Name</label>
+
+                <input
+                        type="text"
+                        id="name"
+                        placeholder="Enter your name"
+                        autocomplete="name"
+                        required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="email">Email Address</label>
+
+                <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                >
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="password">Password</label>
+
+                <input
+                        type="password"
+                        id="password"
+                        placeholder="Create a password"
+                        minlength="8"
+                        autocomplete="new-password"
+                        required
+                >
+
+            </div>
+
+            <button class="full" type="submit">
+                Create Account
+            </button>
+
+            <div id="formMessage" class="message"></div>
+
+        </form>
+
+        <div class="form-note">
+            Already registered?
+            <a href="/login.html">Login Here</a>
+        </div>
+
+    </section>
+
+</main>
+
+<script src="/app.js"></script>
+
+</body>
+</html>

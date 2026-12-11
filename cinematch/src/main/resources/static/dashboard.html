@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | CineMatch</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <a class="brand" href="/">
+        🎬 Cine<span>Match</span>
+    </a>
+
+    <nav class="nav">
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/chat.html">AI Assistant</a>
+        <button id="logoutButton" type="button">Logout</button>
+    </nav>
+
+</header>
+
+<main class="wrap">
+
+    <section class="page-title">
+
+        <div class="eyebrow">YOUR MOVIE SPACE</div>
+
+        <h1>Movie Dashboard</h1>
+
+        <p class="muted">
+            Explore your recommendations and recently added movies.
+        </p>
+
+    </section>
+
+    <!-- Movie Search -->
+
+    <section class="section">
+
+        <div class="section-head">
+            <h2>Search Movies</h2>
+        </div>
+
+        <form id="movieSearchForm" class="search-row">
+
+            <input
+                    type="text"
+                    id="movieSearchInput"
+                    class="search-input"
+                    placeholder="Search by movie title..."
+                    required
+            >
+
+            <button type="submit">Search</button>
+
+        </form>
+
+        <div id="searchResults" class="movie-grid"></div>
+
+    </section>
+
+    <!-- My Liked Movies -->
+
+    <section class="section">
+
+        <div class="section-head">
+            <h2>My Liked Movies ❤️</h2>
+        </div>
+
+        <div id="likedMovies" class="movie-grid">
+            <p class="muted">Loading liked movies...</p>
+        </div>
+
+    </section>
+
+    <!-- Personalized Recommendations -->
+
+    <section class="section">
+
+        <div class="section-head">
+            <h2>Recommended For You ✨</h2>
+        </div>
+
+        <div id="personalizedMovies" class="movie-grid">
+
+            <p class="muted">
+                Loading recommendations...
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Recently Added Movies -->
+
+    <section class="section">
+
+        <div class="section-head">
+            <h2>Recently Added</h2>
+        </div>
+
+        <div id="recentMovies" class="movie-grid">
+
+            <p class="muted">
+                Loading movies...
+            </p>
+
+        </div>
+
+    </section>
+
+    <!-- Popular Movies -->
+
+    <section class="section">
+
+        <div class="section-head">
+            <h2>Popular Movies</h2>
+        </div>
+
+        <div id="popularMovies" class="movie-grid">
+
+            <p class="muted">
+                Loading popular movies...
+            </p>
+
+        </div>
+
+    </section>
+
+    <div id="dashboardMessage" class="message"></div>
+
+</main>
+
+<footer class="footer">
+    © 2026 CineMatch
+</footer>
+
+<script src="/app.js"></script>
+
+</body>
+</html>

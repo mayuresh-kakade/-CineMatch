@@ -1,8 +1,9 @@
+
 package com.cinematch.controller;
 
-import com.cinematch.dto.PersonalizedRecommendationResponse;
 import com.cinematch.dto.RecommendationResponse;
-import com.cinematch.service.HybridRecommendationService;
+import com.cinematch.entity.User;
+import com.cinematch.repository.UserRepository;
 import com.cinematch.service.RecommendationService;
 
 import org.springframework.http.ResponseEntity;
@@ -16,32 +17,38 @@ import java.util.List;
 public class RecommendationController {
 
     private final RecommendationService recommendationService;
-    private final HybridRecommendationService hybridRecommendationService;
+    private final UserRepository userRepository;
+
     public RecommendationController(
             RecommendationService recommendationService,
-            HybridRecommendationService hybridRecommendationService) {
+            UserRepository userRepository) {
 
         this.recommendationService = recommendationService;
-        this.hybridRecommendationService = hybridRecommendationService;
+        this.userRepository = userRepository;
     }
 
+    // Recommendations based on one movie
     @GetMapping("/{movieId}")
     public ResponseEntity<List<RecommendationResponse>> getRecommendations(
             @PathVariable Long movieId) {
 
-        List<RecommendationResponse> recommendations =
-                recommendationService.getRecommendations(movieId);
-
-        return ResponseEntity.ok(recommendations);
+        return ResponseEntity.ok(
+                recommendationService.getRecommendations(movieId));
     }
-    @GetMapping("/personalized")
-    public ResponseEntity<List<PersonalizedRecommendationResponse>>
-    getPersonalizedRecommendations(Authentication authentication) {
 
-        List<PersonalizedRecommendationResponse> recommendations =
-                hybridRecommendationService.getPersonalizedRecommendations(
-                        authentication.getName()
-                );
+    // Recommendations based on liked movies
+    @GetMapping("/for-you")
+    public ResponseEntity<List<RecommendationResponse>> getForYou(
+            Authentication authentication) {
+
+        User user = userRepository
+                .findByEmail(authentication.getName())
+                .orElseThrow(() ->
+                        new RuntimeException("User not found"));
+
+        List<RecommendationResponse> recommendations =
+                recommendationService.getRecommendationsForUser(
+                        user.getUserId());
 
         return ResponseEntity.ok(recommendations);
     }

@@ -1,3 +1,4 @@
+
 package com.cinematch.entity;
 
 import jakarta.persistence.*;
@@ -32,6 +33,9 @@ public class Movie {
     private String poster;
 
     private String imdbRating;
+
+    // New field for movie franchise
+    private String franchise;
 
     private LocalDateTime createdAt;
 
@@ -121,6 +125,14 @@ public class Movie {
 
     public void setImdbRating(String imdbRating) {
         this.imdbRating = imdbRating;
+    }
+
+    public String getFranchise() {
+        return franchise;
+    }
+
+    public void setFranchise(String franchise) {
+        this.franchise = franchise;
     }
 
     public LocalDateTime getCreatedAt() {

@@ -74,14 +74,17 @@ public class MovieController {
 
         return ResponseEntity.ok(response);
     }
+
     @GetMapping("/omdb/save")
-    public ResponseEntity<Movie> searchAndSaveMovie(
-            @RequestParam String title) {
+    public Movie saveMovieFromOmdb(@RequestParam String imdbId) {
 
-        OmdbResponse response = omdbService.searchMovie(title);
-
-        Movie savedMovie = movieService.saveMovieFromOmdb(response);
-
-        return ResponseEntity.ok(savedMovie);
+        return movieService.saveMovieFromOmdb(imdbId);
     }
+    @GetMapping("/discover/{franchise}")
+    public List<Movie> discoverFranchiseMovies(
+            @PathVariable String franchise) {
+
+        return movieService.discoverFranchiseMovies(franchise);
+    }
+
 }
